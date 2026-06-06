@@ -1983,3 +1983,5 @@ members = [
     "providers/zendesk",
     # End of automatically generated provider workspace members
 ]
+
+# Neurcode RC2 live rehearsal: dependency manifest routing check.
