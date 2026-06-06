@@ -1,0 +1,14 @@
+name: Neurcode Admission Advisory
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+permissions:
+  contents: read
+jobs:
+  admission-advisory:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: sujit-jaunjal/neurcode-actions@v0.3.0-rc.2
