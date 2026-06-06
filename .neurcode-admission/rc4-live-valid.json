@@ -1,0 +1,128 @@
+{
+  "schemaVersion": "neurcode.admission-record.v1",
+  "attestationKind": "self-attested",
+  "admissionContractVersion": "2026-06-02",
+  "disclaimer": "Self-attested by the local Neurcode runtime: a source-free claim that a governed session produced these effects. This is NOT cryptographic proof that governance ran. Enterprise enforcement requires a backend-anchored signed receipt.",
+  "sessionId": "rc4-live-valid",
+  "sessionRefs": [
+    {
+      "sessionId": "rc4-live-valid",
+      "replayHash": "rc4-live-rehearsal-source-free"
+    }
+  ],
+  "repo": {
+    "name": "airflow",
+    "remoteHash": "rc4-live-rehearsal"
+  },
+  "capture": {
+    "mode": "committed-delta",
+    "baseRef": "e4898dc213c39a89f5e29577a613cda3c14cb78a",
+    "capturedAt": "2026-06-06T00:00:00.000Z"
+  },
+  "manifest": {
+    "schemaVersion": "neurcode.admission-coverage.v1",
+    "objectFormat": "sha1",
+    "framingVersion": "neurcode.admission-framing.v1",
+    "entryCount": 1,
+    "deltaHash": "9d726fa02e323fc772302659259de46cb0b7de25713b0e119f5fb541d4478783",
+    "coverageSetHash": "b22cd9ad338f0df935cb4dbfa0a350fc58eefc31cd102efeaf05e9b3fd13f3fd",
+    "delta": [
+      {
+        "path": "docs/neurcode-rehearsal/rc4-runtime-admission.md",
+        "changeType": "added",
+        "objectType": "blob",
+        "oldMode": "000000",
+        "newMode": "100644",
+        "oldObjectId": "0000000000000000000000000000000000000000",
+        "newObjectId": "93721a8e52bdca54bd414dd4ea9f4dc73abbcdf1"
+      }
+    ],
+    "coverage": [
+      {
+        "path": "docs/neurcode-rehearsal/rc4-runtime-admission.md",
+        "changeType": "added",
+        "objectType": "blob",
+        "mode": "100644",
+        "objectId": "93721a8e52bdca54bd414dd4ea9f4dc73abbcdf1",
+        "classification": "governed_prewrite",
+        "sessions": [
+          "rc4-live-valid"
+        ]
+      }
+    ]
+  },
+  "runtimeContext": {
+    "schemaVersion": "neurcode.runtime-admission-context.v1",
+    "trustLevel": "self_attested",
+    "createdAt": "2026-06-06T00:00:00.000Z",
+    "sessionId": "rc4-live-valid",
+    "sessionStatus": "finished",
+    "agentHost": {
+      "adapter": "codex",
+      "enforcementLevel": "supervised",
+      "controlLevel": "supervised CLI workflow + admission/evidence path",
+      "automatic": true
+    },
+    "intentSummary": "RC4 live rehearsal: source-free runtime admission bridge on an Airflow docs change.",
+    "scopeMode": "explicit",
+    "counts": {
+      "changedPaths": 1,
+      "blockedPaths": 1,
+      "suggestedApprovalPaths": 1,
+      "approvedExactPaths": 1,
+      "deniedPaths": 0,
+      "approvalRequiredSurfaces": 1,
+      "owners": 1,
+      "preWriteChecks": 2,
+      "allowedChecks": 1,
+      "warningChecks": 0
+    },
+    "paths": {
+      "changed": [
+        "docs/neurcode-rehearsal/rc4-runtime-admission.md"
+      ],
+      "blocked": [
+        "airflow/providers/common/sql/hooks/sql.py"
+      ],
+      "suggestedApproval": [
+        "airflow/providers/common/sql/hooks/sql.py"
+      ],
+      "approvedExact": [
+        "airflow/providers/common/sql/hooks/sql.py"
+      ],
+      "denied": [],
+      "approvalRequiredSurfaces": [
+        "airflow/providers/common/sql/hooks/sql.py"
+      ]
+    },
+    "owners": [
+      {
+        "owner": "@apache/airflow-committers",
+        "count": 1
+      }
+    ],
+    "guard": {
+      "status": "finished",
+      "verifiedPrewrite": 1,
+      "deniedButChanged": 0,
+      "unverifiedWrites": 0,
+      "observedAfterOnly": 0
+    },
+    "integrity": {
+      "sourceFree": true,
+      "replayHash": "rc4-live-rehearsal-source-free",
+      "replayHashStatus": "present",
+      "deltaHash": "9d726fa02e323fc772302659259de46cb0b7de25713b0e119f5fb541d4478783",
+      "coverageSetHash": "b22cd9ad338f0df935cb4dbfa0a350fc58eefc31cd102efeaf05e9b3fd13f3fd",
+      "evidenceIntegrityStatus": "local_self_attested",
+      "receipt": {
+        "present": false,
+        "trustLevel": "self_attested",
+        "signatureStatus": null,
+        "verificationStatus": "not_present",
+        "signedAt": null,
+        "verifier": null
+      }
+    }
+  }
+}
