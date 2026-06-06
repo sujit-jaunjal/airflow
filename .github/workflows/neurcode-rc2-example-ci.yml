@@ -1,0 +1,8 @@
+name: Neurcode RC2 Example CI Routing
+on:
+  workflow_dispatch:
+jobs:
+  noop:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "Neurcode RC2 workflow routing rehearsal"
