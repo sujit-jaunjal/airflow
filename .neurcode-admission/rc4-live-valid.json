@@ -12,11 +12,12 @@
   ],
   "repo": {
     "name": "airflow",
-    "remoteHash": "rc4-live-rehearsal"
+    "remoteHash": "60828268c12f6efd45a858ad900902ce"
   },
   "capture": {
-    "mode": "committed-delta",
+    "mode": "committed",
     "baseRef": "e4898dc213c39a89f5e29577a613cda3c14cb78a",
+    "headRef": "be339db239d7c8b81d5acae92fa0aaeb8316fea3",
     "capturedAt": "2026-06-06T00:00:00.000Z"
   },
   "manifest": {
