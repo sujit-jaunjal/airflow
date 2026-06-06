@@ -1,0 +1,28 @@
+name: Neurcode RC4 Runtime Admission Rehearsal
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+permissions:
+  contents: read
+jobs:
+  admission-advisory:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - id: neurcode
+        uses: sujit-jaunjal/neurcode-actions@codex/runtime-admission-action-bridge-v1
+      - name: Capture Neurcode outputs
+        if: always()
+        run: |
+          echo "review_attention=${{ steps.neurcode.outputs.review_attention }}"
+          echo "admission_verdict=${{ steps.neurcode.outputs.admission_verdict }}"
+          echo "runtime_admission_found=${{ steps.neurcode.outputs.runtime_admission_found }}"
+          echo "runtime_admission_trust_level=${{ steps.neurcode.outputs.runtime_admission_trust_level }}"
+          echo "runtime_admission_session_count=${{ steps.neurcode.outputs.runtime_admission_session_count }}"
+          echo "runtime_admission_blocked_count=${{ steps.neurcode.outputs.runtime_admission_blocked_count }}"
+          echo "runtime_admission_approved_count=${{ steps.neurcode.outputs.runtime_admission_approved_count }}"
+          echo "runtime_admission_denied_count=${{ steps.neurcode.outputs.runtime_admission_denied_count }}"
+          echo "runtime_admission_receipt_status=${{ steps.neurcode.outputs.runtime_admission_receipt_status }}"
+          echo "maintainer_questions_count=${{ steps.neurcode.outputs.maintainer_questions_count }}"
